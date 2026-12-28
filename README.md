@@ -14,8 +14,20 @@ La API todavía no está preparada para desplegarse públicamente.
 ## Compilación
 
 Con Maven y un JDK compatible con Java 21, ejecutar `mvn test`.
-Por ahora este comando comprueba la compilación. Las pruebas de integración
-se incorporarán en el Paso 4.
+Las pruebas de integración requieren Docker en ejecución. Testcontainers inicia
+un MySQL 8.4 independiente y aplica las migraciones de Flyway.
+
+## Pruebas del paso 4
+
+| Caso | Prueba en `InventarioIntegrationTest` |
+| --- | --- |
+| Rollback | `ventaRevierteStockSiMySqlRechazaLaOrden` |
+| Concurrencia y 409 | `dosVentasConLaMismaVersionProducenUnConflicto` |
+| Consultas con 1 y 50 productos | `listadoNoAgregaConsultasPorCadaProducto` |
+| Errores por campo | `validacionDeProductoYPromocionUsaElMismoFormato` |
+
+La prueba de autorización 403 sigue pendiente porque la autenticación y los
+roles aún no están implementados.
 
 ## Tecnologías previstas
 

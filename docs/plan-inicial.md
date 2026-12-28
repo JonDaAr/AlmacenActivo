@@ -64,3 +64,16 @@ verificarse con las pruebas de integración del paso 4.
 
 Quedan pendientes las cuentas de prueba, las pruebas de integración,
 la interfaz, Compose y el manual de usuario.
+
+## Paso 4 — Pruebas de integración
+
+Las pruebas están en `src/test/java/app/almacen/InventarioIntegrationTest.java`.
+Usan MySQL 8.4 mediante Testcontainers. La prueba de rollback agrega una
+restricción temporal a la tabla de órdenes y comprueba el stock, la versión
+y el número de órdenes después del fallo.
+
+La prueba de consultas usa las estadísticas de Hibernate para contar sentencias
+con uno y cincuenta productos. La prueba de ventas envía dos solicitudes con
+la misma versión y espera una respuesta 201 y otra 409.
+
+La ejecución requiere Docker. La prueba de autorización 403 permanece pendiente.
