@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Almacén Activo · Inventario</title>
+  <link rel="stylesheet" href="/estilos.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="barra">
+    <div class="marca"><span class="logo" aria-hidden="true">AA</span><span>Almacén Activo</span></div>
+    <span class="entorno">Gestión del comercio</span>
+  </header>
+  <main>
+    <section class="intro">
+      <div><p class="ceja">PANEL DEL COMERCIO</p><h1>Inventario</h1>
+      <p class="subtitulo">Consultá productos, actualizá el stock y registrá ventas promocionales.</p></div>
+      <button id="nuevo" class="primario">+ Nuevo producto</button>
+    </section>
+    <section class="panel" aria-label="Productos">
+      <form id="filtros" class="filtros">
+        <label>Buscar<input name="q" placeholder="Nombre del producto"></label>
+        <label>Categoría<input name="categoria" placeholder="Categoría exacta"></label>
+        <label>Promoción<select name="enPromo"><option value="">Todas</option><option value="true">Activa</option><option value="false">Sin activa</option></select></label>
+        <label>Ordenar<select name="sort"><option value="nombre,asc">Nombre A–Z</option><option value="nombre,desc">Nombre Z–A</option><option value="precio,asc">Precio menor</option><option value="precio,desc">Precio mayor</option><option value="stockActual,asc">Stock menor</option></select></label>
+        <button class="secundario" type="submit">Aplicar</button>
+      </form>
+      <div class="encabezado-tabla"><h2>Productos</h2><span id="resumen" aria-live="polite"></span></div>
+      <div class="tabla-contenedor"><table>
+        <thead><tr><th>Producto</th><th>Precio</th><th>Stock</th><th>Promoción</th><th>Acciones</th></tr></thead>
+        <tbody id="filas"></tbody>
+      </table></div>
+      <div class="paginacion"><button id="anterior" class="secundario">Anterior</button>
+        <span id="pagina"></span><button id="siguiente" class="secundario">Siguiente</button></div>
+    </section>
+    <p id="aviso" role="status" aria-live="polite"></p>
+  </main>
+  <dialog id="dialogo">
+    <form id="editor">
+      <h2 id="titulo-dialogo"></h2>
+      <div id="campos"></div>
+      <p id="error" role="alert"></p>
+      <div class="botones"><button type="button" id="cancelar" class="secundario">Cancelar</button>
+        <button type="submit" id="guardar" class="primario">Guardar</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,39 +1,78 @@
 # Almacén Activo
 
-MVP para comercios minoristas que necesitan consultar su inventario y vender
-productos con promociones sin perder el registro del stock.
+MVP para comercios minoristas que necesitan consultar el inventario y registrar
+ventas promocionales manteniendo el stock actualizado.
 
-## Estado
+## Levantar la aplicación
 
-Paso 3. Se incorporaron los endpoints de inventario, promociones y ventas,
-la transacción de venta y el listado paginado con carga de promoción.
-El contrato REST propuesto está en [docs/plan-inicial.md](docs/plan-inicial.md).
-La autenticación y autorización del alcance original siguen pendientes.
-La API todavía no está preparada para desplegarse públicamente.
+Requisitos para esta modalidad: Docker con Compose.
 
-## Compilación
+```sh
+docker compose up --build
+```
 
-Con Maven y un JDK compatible con Java 21, ejecutar `mvn test`.
-Las pruebas de integración requieren Docker en ejecución. Testcontainers inicia
-un MySQL 8.4 independiente y aplica las migraciones de Flyway.
+Abrir [http://localhost:8080](http://localhost:8080). La primera ejecución
+descarga las imágenes, construye la aplicación y aplica las migraciones y los
+datos de ejemplo. Para detenerla, ejecutar `docker compose down`. El volumen
+de MySQL conserva los datos entre ejecuciones.
 
-## Pruebas del paso 4
+La aplicación actual no incluye inicio de sesión ni roles. No debe exponerse
+a Internet. Los usuarios de prueba del alcance original siguen pendientes.
 
-| Caso | Prueba en `InventarioIntegrationTest` |
+## Alcance actual
+
+- Alta y edición de productos con stock, precio y versión.
+- Promociones con precio y estado.
+- Venta promocional con descuento de stock y registro de orden en una transacción.
+- Listado con filtros, orden y paginación.
+- Interfaz web servida por Spring Boot.
+
+Quedan para después los pagos en línea, el registro abierto, los gráficos y
+las notificaciones por WhatsApp. También quedan pendientes la autenticación,
+la autorización por roles y su prueba 403.
+
+## Decisiones
+
+Se usa Java 21, Spring Boot, Spring Data JPA, MySQL y Flyway. MySQL es el motor
+de la aplicación y de las pruebas. Flyway crea el esquema y Hibernate valida
+su correspondencia. La columna de versión permite detectar escrituras
+concurrentes. La consulta del listado carga la promoción junto con el producto.
+
+## Pruebas
+
+Con JDK 21 o compatible, Maven y Docker en ejecución:
+
+```sh
+mvn test
+```
+
+Testcontainers inicia MySQL para las pruebas. En el entorno de desarrollo usado
+para este avance, Maven compiló las pruebas, pero Docker no estuvo disponible
+y no se verificó su ejecución contra MySQL.
+
+## Núcleo y evidencia
+
+| Punto del núcleo | Dónde se demuestra |
 | --- | --- |
-| Rollback | `ventaRevierteStockSiMySqlRechazaLaOrden` |
-| Concurrencia y 409 | `dosVentasConLaMismaVersionProducenUnConflicto` |
-| Consultas con 1 y 50 productos | `listadoNoAgregaConsultasPorCadaProducto` |
-| Errores por campo | `validacionDeProductoYPromocionUsaElMismoFormato` |
+| 1. Transacción y rollback | `InventarioService.vender`, `ventaRevierteStockSiMySqlRechazaLaOrden` |
+| 2. Versión y 409 | `Producto`, `dosVentasConLaMismaVersionProducenUnConflicto` |
+| 3. Listado sin N+1 | `ProductoRepository.buscar`, `listadoNoAgregaConsultasPorCadaProducto` |
+| 4. Validación | `ManejadorErrores`, `validacionDeProductoYPromocionUsaElMismoFormato` |
+| 5. Roles y 403 | Pendiente |
+| 6. Migraciones | `src/main/resources/db/migration` |
+| 7. MySQL de integración | `InventarioIntegrationTest` |
+| 8. Arranque | `docker-compose.yml`, `Dockerfile` |
 
-La prueba de autorización 403 sigue pendiente porque la autenticación y los
-roles aún no están implementados.
+Las pruebas de integración están escritas y compiladas. Su resultado contra
+MySQL y el arranque con Compose requieren verificación con Docker.
 
-## Tecnologías previstas
+## Manual
 
-Java, Spring Boot, Spring Data JPA, MySQL y Flyway. La interfaz será web y
-se servirá desde la aplicación.
+Consultar [MANUAL.md](MANUAL.md).
 
-## Fuera del MVP
+## Uso de IA
 
-Pagos en línea, registro abierto, gráficos y notificaciones por WhatsApp.
+Se utilizó Codex para proponer y escribir código, documentación y pruebas, y
+para ejecutar las comprobaciones disponibles. Por ejemplo, al comienzo Codex
+se adelantó y generó componentes de varios pasos. Se corrigió ese avance,
+se retiraron los archivos fuera de alcance y se retomó el trabajo por pasos.
