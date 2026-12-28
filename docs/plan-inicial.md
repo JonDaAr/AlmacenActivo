@@ -52,7 +52,15 @@ Una venta recibirá cantidad y versión del producto. La edición de una
 promoción recibirá precio promocional, estado y versión. Los errores usarán
 timestamp, status, error, message y fieldErrors.
 
-## Pendiente
+## Implementación del paso 3
 
-Implementación de entidades y servicios, cuentas de prueba, pruebas de
-integración, interfaz, ejecución con Compose y manual de usuario.
+La venta descuenta el stock y guarda la orden dentro de una transacción.
+Las escrituras reciben la versión del producto para detectar datos desactualizados.
+Una actualización simultánea puede producir un 409.
+
+El listado usa `left join fetch` para cargar la promoción y una consulta
+de conteo para calcular las páginas. La cantidad de consultas todavía debe
+verificarse con las pruebas de integración del paso 4.
+
+Quedan pendientes las cuentas de prueba, las pruebas de integración,
+la interfaz, Compose y el manual de usuario.

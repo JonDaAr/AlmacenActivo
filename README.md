@@ -5,11 +5,11 @@ productos con promociones sin perder el registro del stock.
 
 ## Estado
 
-Paso 2 en curso. Ya están definidos el esquema inicial, los datos de ejemplo,
-las entidades JPA, sus repositorios y el manejador global de errores.
+Paso 3. Se incorporaron los endpoints de inventario, promociones y ventas,
+la transacción de venta y el listado paginado con carga de promoción.
 El contrato REST propuesto está en [docs/plan-inicial.md](docs/plan-inicial.md).
-Todavía faltan los servicios y controladores. La autenticación y autorización
-del alcance original quedan pendientes.
+La autenticación y autorización del alcance original siguen pendientes.
+La API todavía no está preparada para desplegarse públicamente.
 
 ## Compilación
 
