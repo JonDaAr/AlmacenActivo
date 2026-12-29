@@ -66,9 +66,15 @@ y no se verificó su ejecución contra MySQL.
 Las pruebas de integración están escritas y compiladas. Su resultado contra
 MySQL y el arranque con Compose requieren verificación con Docker.
 
+También hay pruebas unitarias del servicio que pueden ejecutarse sin Docker
+con `mvn -Dtest=InventarioServiceTest test`. Estas pruebas usan repositorios
+simulados y no verifican transacciones reales.
+
 ## Manual
 
 Consultar [MANUAL.md](MANUAL.md).
+
+Para preparar la exposición, consultar [la guía de defensa](docs/defensa.md).
 
 ## Uso de IA
 

@@ -155,7 +155,7 @@ function abrirVenta(p) {
     const orden = await api("/api/productos/" + p.id + "/ventas", {method: "POST", body: JSON.stringify({
       cantidad: Number(datos.get("cantidad")), version: p.version
     })});
-    aviso("Venta #" + orden.id + " registrada.");
+    return "Venta #" + orden.id + " registrada.";
   });
   campo("cantidad", "Cantidad disponible: " + p.stockActual, "number", 1,
     {min: "1", max: String(p.stockActual), step: "1"});
@@ -168,8 +168,8 @@ editor.addEventListener("submit", async evento => {
   guardar.disabled = true;
   $("#error").textContent = "";
   try {
-    aviso("Cambios guardados.");
-    await estado.guardar(new FormData(editor));
+    const mensaje = await estado.guardar(new FormData(editor));
+    aviso(mensaje || "Cambios guardados.");
     dialogo.close();
     await cargar();
   } catch (e) {
